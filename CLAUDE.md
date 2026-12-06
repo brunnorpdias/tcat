@@ -339,8 +339,8 @@ can't express ties, and `[dedup]` has three.
 
 **The example files ship once, from `tnotes`** — `notation.example.toml` and
 `statuses.example.toml`. Neither tool carries a copy any more, so there is no pair to keep
-byte-identical and no check to forget. `tcat.example.toml` here documents the overlay
-only.
+byte-identical and no check to forget. The per-tool overlay (`tcat.toml`) has no example
+file either: it is optional, and its few useful keys are listed in `README.md`.
 
 **Order is a list, not integer ranks.** `[order].statuses` is an ordered list; rank is
 position. Ties are therefore inexpressible (the old table had three) and reordering is a

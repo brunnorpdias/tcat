@@ -266,8 +266,7 @@ cp ../tnotes/statuses.example.toml ~/.config/tconfig/statuses.toml
   file; edit it to match your notes.
 - **`statuses.toml` — what the statuses mean.** `[order]` display rank, `[dedup]` dedup
   precedence, `[roles]` project/hide/settled/full_row, `[theme.dark]` / `[theme.light]`.
-- **`tcat.toml` — an optional `tcat`-only overlay.** See
-  [`tcat.example.toml`](tcat.example.toml).
+- **`tcat.toml` — an optional `tcat`-only overlay.** Rarely needed; see below.
 
 Layers, lowest precedence first; each *merges* over the ones below, so a partial file
 never erases what a lower layer set:
@@ -282,6 +281,19 @@ never erases what a lower layer set:
 built-in ranks or colours. If `tconfig/` holds none of the first three files, the older
 layout (`~/.config/obsidian-tasks/statuses.toml`, `~/.config/tcat/config.toml`) is read
 instead with one notice naming the new home.
+
+### `tcat.toml` overlay
+
+Create `~/.config/tconfig/tcat.toml` only when `tcat` should differ from `tdiff`. It is
+an overlay: tables merge over the shared files, lists replace wholesale.
+
+```toml
+[roles]
+full_row = ["x", "-"]    # colour the whole row, not just the status box
+
+[order]
+statuses = ["!", "*", " ", "x"]    # a different sort order than tdiff
+```
 
 ## Good to know
 
